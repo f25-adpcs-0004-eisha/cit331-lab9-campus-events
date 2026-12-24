@@ -44,3 +44,14 @@
 2. What do the two headers in export.php do? Content-Type tells the browser the response is a UTF-8 CSV file, and Content-Disposition: attachment tells it to download the file with the given filename instead of displaying it.
 3. Why does delete.php use basename() before unlink()? To strip any directory traversal characters (like ../) and ensure only a file inside the uploads/ folder can be deleted.
 4. What does fputcsv do for a value that contains a comma? It automatically wraps the value in double quotes so spreadsheets treat it as a single cell.
+## Task 6: upload
+| Test | Result |
+| Normal PNG | Accepted, saved with a random name, thumbnail shown |
+| File over 1 MB | Rejected: "The poster must be smaller than 1 MB." |
+| fake.jpg (really text) | Rejected: "The poster must be a real JPG, PNG or WEBP image." |
+| shell.png (really PHP) | Rejected: "The poster must be a real JPG, PNG or WEBP image." |
+
+1. Why is the real type checked with finfo and not with the file name or the browser's type? Because users can rename any file (like .php or .txt) to .jpg/.png and spoof the browser's MIME type. finfo inspects the actual file content.
+2. Why does the file get a random name? To prevent path traversal attacks (like ../../index.php), avoid overwriting existing files, and hide original filenames.
+3. What does .htaccess in uploads protect against? It blocks execution of PHP/script files inside the uploads folder and disables directory listing (Options -Indexes).
+4. Which PHP settings limit upload size? upload_max_filesize and post_max_size in php.ini.
