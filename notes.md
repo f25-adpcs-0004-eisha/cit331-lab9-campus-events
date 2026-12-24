@@ -32,3 +32,15 @@
 3. How is the date validated (two checks)? First, DateTimeImmutable::createFromFormat("!Y-m-d", $old["date"]) verifies it is a real date matching YYYY-MM-DD. Second, it checks that the date is not earlier than today.
 4. What was the message when I changed the category value in DevTools? "Choose a category from the list."
 5. Where should text be escaped: when it is saved or when it is printed? Why? When it is printed (with e()). Storing raw data keeps it clean and accurate for other outputs like CSV or JSON, while escaping on output prevents XSS in HTML.
+## Task 5: delete and export
+| Address | Status | What the page shows |
+| events.php | 200 | The full events list with filters and statistics |
+| delete.php (typed in the address bar) | 405 | "405 Method Not Allowed: use the Delete button on the events page." |
+| nonexistent.php | 404 | Apache Not Found error page |
+| data/events.json | 403 | Forbidden (blocked by .htaccess) |
+| export.php | 200 | Downloads events-YYYY-MM-DD.csv file |
+
+1. Why must delete use POST? Because GET links can be prefetched by browsers, crawled by search engines, or embedded maliciously. Actions that change or delete data must use POST.
+2. What do the two headers in export.php do? Content-Type tells the browser the response is a UTF-8 CSV file, and Content-Disposition: attachment tells it to download the file with the given filename instead of displaying it.
+3. Why does delete.php use basename() before unlink()? To strip any directory traversal characters (like ../) and ensure only a file inside the uploads/ folder can be deleted.
+4. What does fputcsv do for a value that contains a comma? It automatically wraps the value in double quotes so spreadsheets treat it as a single cell.
