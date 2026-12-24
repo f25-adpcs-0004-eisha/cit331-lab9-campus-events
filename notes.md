@@ -26,3 +26,9 @@
 2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work? Because ISO 8601 format (YYYY-MM-DD) puts the largest unit first and pads with zeros, so alphabetical order matches chronological order.
 3. Why are the flash messages looked up in an array instead of printed? To whitelist allowed messages and prevent Cross-Site Scripting (XSS) if someone puts HTML or JS in the ?msg= query string.
 4. Which array functions calculate the statistics? count(), array_filter(), array_sum(), array_column(), and array_count_values().
+## Task 4: add
+1. What is Post-Redirect-Get and which problem does it solve? After a successful POST, the server redirects to a GET page so pressing F5 only reloads the GET page instead of resubmitting the form and creating duplicate events.
+2. Which function validated the seats? What does it return for "ten"? filter_var() with FILTER_VALIDATE_INT and min/max range options. It returns false for "ten".
+3. How is the date validated (two checks)? First, DateTimeImmutable::createFromFormat("!Y-m-d", $old["date"]) verifies it is a real date matching YYYY-MM-DD. Second, it checks that the date is not earlier than today.
+4. What was the message when I changed the category value in DevTools? "Choose a category from the list."
+5. Where should text be escaped: when it is saved or when it is printed? Why? When it is printed (with e()). Storing raw data keeps it clean and accurate for other outputs like CSV or JSON, while escaping on output prevents XSS in HTML.
