@@ -92,7 +92,11 @@ require __DIR__ . "/includes/header.php";
   <tr><th>Poster</th><th>Title</th><th>Category</th><th>Date</th><th>Place</th><th>Seats</th><th></th></tr>
   <?php foreach ($shown as $ev): ?>
     <tr class="<?= $ev["date"] < $today ? "past" : "" ?>">
-      <td><!-- POSTER --></td>
+      <td>
+        <?php if (!empty($ev["poster"])): ?>
+          <img class="thumb" src="uploads/<?= e(basename((string) $ev["poster"])) ?>" alt="Poster of <?= e($ev["title"]) ?>">
+        <?php endif; ?>
+      </td>
       <td><strong><?= e($ev["title"]) ?></strong><br><small><?= e($ev["description"]) ?></small></td>
       <td><span class="tag"><?= e($ev["category"]) ?></span></td>
       <td><?= e(formatDate($ev["date"])) ?></td>
@@ -111,9 +115,3 @@ require __DIR__ . "/includes/header.php";
   <?php endif; ?>
 </table>
 <?php require __DIR__ . "/includes/footer.php"; ?>
-```[cite: 1]
-
-Save karne ke baad terminal mein commit kar do:
-```powershell
-git add delete.php events.php
-git commit -m "Add delete.php and Delete buttons"
